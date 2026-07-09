@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Style Lab ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --crema:    #f5f0e8;
+      --beige:    #e8dcc8;
+      --cafe:     #8b6f4e;
+      --cafe-osc: #5c4a32;
+      --dorado:   #c9a96e;
+      --gris:     #6b6057;
+      --blanco:   #fdfaf5;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--crema);
+      color: var(--cafe-osc);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(160deg, #2c1e0f 0%, #5c3d1e 50%, #8b6f4e 100%);
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: "✦  ◈  ✦  ◈  ✦  ◈  ✦  ◈  ✦  ◈";
+      position: absolute;
+      top: 18px; left: 0; right: 0;
+      font-size: 0.9rem;
+      color: var(--dorado);
+      letter-spacing: 8px;
+      opacity: 0.6;
+      animation: flotar 8s linear infinite;
+    }
+    header::after {
+      content: "✦  ◈  ✦  ◈  ✦  ◈  ✦  ◈  ✦  ◈";
+      position: absolute;
+      bottom: 18px; left: 0; right: 0;
+      font-size: 0.9rem;
+      color: var(--dorado);
+      letter-spacing: 8px;
+      opacity: 0.4;
+      animation: flotar 10s linear infinite reverse;
+    }
+    @keyframes flotar {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100px); }
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      color: var(--crema);
+      letter-spacing: 6px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    header h1 span { color: var(--dorado); }
+    header p {
+      margin-top: 14px;
+      color: #d4b896;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background-color: var(--cafe-osc);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--dorado);
+    }
+    nav a {
+      color: var(--beige);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 20px;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover {
+      color: var(--dorado);
+      border-bottom: 2px solid var(--dorado);
+    }
+
+    /* ── SECCIONES ── */
+    .seccion {
+      max-width: 980px;
+      margin: 70px auto;
+      padding: 0 24px;
+    }
+    .seccion-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--cafe-osc);
+      margin-bottom: 8px;
+    }
+    .seccion-sub {
+      color: var(--gris);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .seccion-sub::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--dorado), transparent);
+    }
+    .seccion p {
+      color: var(--gris);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    /* ── INTRO CARDS ── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .intro-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      padding: 28px 20px;
+      text-align: center;
+      border-top: 3px solid var(--dorado);
+    }
+    .intro-card .icono { font-size: 2rem; margin-bottom: 10px; }
+    .intro-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cafe-osc);
+      margin-bottom: 6px;
+    }
+    .intro-card p { font-size: 0.85rem; color: var(--gris); }
+
+    /* ── TENDENCIAS ── */
+    .tend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .tend-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .tend-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(92,74,50,0.15);
+    }
+    .tend-banner {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .tend-tag {
+      position: absolute;
+      top: 12px; right: 12px;
+      background-color: var(--cafe-osc);
+      color: var(--dorado);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .tend-body { padding: 20px; }
+    .tend-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cafe-osc);
+      margin-bottom: 6px;
+    }
+    .tend-body p { font-size: 0.87rem; color: var(--gris); line-height: 1.7; }
+
+    /* ── ESTILOS ── */
+    .estilos-lista { display: flex; flex-direction: column; gap: 14px; }
+    .estilo-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background-color: var(--blanco);
+      border: 1px solid var(--beige);
+      border-left: 4px solid var(--dorado);
+      border-radius: 0 4px 4px 0;
+      padding: 20px 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .estilo-item:hover {
+      background-color: #f9f4ec;
+      border-left-color: var(--cafe);
+    }
+    .estilo-emoji { font-size: 2rem; min-width: 44px; text-align: center; }
+    .estilo-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--cafe-osc);
+      margin-bottom: 4px;
+    }
+    .estilo-item p { font-size: 0.85rem; color: var(--gris); }
+    .estilo-badge {
+      margin-left: auto;
+      background-color: var(--beige);
+      color: var(--cafe);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* ── MAQUILLAJE ── */
+    .maqui-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .maqui-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      padding: 24px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-top: 3px solid transparent;
+    }
+    .maqui-card:hover {
+      border-top-color: var(--dorado);
+      transform: translateY(-3px);
+    }
+    .maqui-card .emoji { font-size: 2.2rem; margin-bottom: 10px; }
+    .maqui-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--cafe-osc);
+      margin-bottom: 4px;
+    }
+    .maqui-card p { font-size: 0.78rem; color: var(--gris); }
+    .maqui-card .nivel {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--cafe);
+      font-weight: 700;
+    }
+
+    /* ── COLORES TEMPORADA ── */
+    .colores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    .color-card {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--beige);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .color-card:hover { transform: scale(1.04); }
+    .color-muestra { height: 80px; }
+    .color-info { background-color: var(--blanco); padding: 10px 12px; }
+    .color-info h4 { font-size: 0.85rem; color: var(--cafe-osc); font-weight: 700; }
+    .color-info p { font-size: 0.75rem; color: var(--gris); margin-top: 2px; }
+
+    /* ── CONSEJOS ── */
+    .consejos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .consejo-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      padding: 24px 20px;
+    }
+    .consejo-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--beige);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .consejo-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--cafe-osc);
+      margin-bottom: 8px;
+    }
+    .consejo-card p { font-size: 0.87rem; color: var(--gris); line-height: 1.7; }
+
+    /* ── QUIZ ── */
+    .quiz-caja {
+      background-color: var(--cafe-osc);
+      border-radius: 4px;
+      padding: 40px 32px;
+      border: 1px solid var(--cafe);
+    }
+    .quiz-caja .seccion-titulo { color: var(--crema); }
+    .quiz-caja .seccion-sub { color: var(--dorado); }
+    .quiz-caja .seccion-sub::after { background: linear-gradient(90deg, var(--dorado), transparent); }
+    #quiz-pregunta {
+      font-size: 1.1rem;
+      color: var(--crema);
+      font-weight: 400;
+      margin: 16px 0 22px;
+      min-height: 50px;
+      font-family: 'Playfair Display', serif;
+    }
+    .quiz-barra-cont {
+      background-color: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 4px;
+      margin-bottom: 24px;
+    }
+    .quiz-barra {
+      height: 4px;
+      background: var(--dorado);
+      border-radius: 10px;
+      transition: width 0.4s;
+      width: 0%;
+    }
+    .quiz-opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .quiz-op {
+      background-color: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--crema);
+      padding: 13px 12px;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.15s;
+      text-align: left;
+    }
+    .quiz-op:hover { background-color: rgba(201,169,110,0.2); border-color: var(--dorado); }
+    .quiz-op.correcta   { background-color: rgba(34,197,94,0.2) !important; border-color: #22c55e !important; }
+    .quiz-op.incorrecta { background-color: rgba(239,68,68,0.2) !important; border-color: #ef4444 !important; }
+    #quiz-res   { color: var(--dorado); font-weight: 700; margin-bottom: 8px; min-height: 24px; font-size: 0.95rem; }
+    #quiz-score { color: #d4b896; font-size: 0.88rem; margin-bottom: 20px; }
+
+    /* ── BOTONES ── */
+    .btn {
+      background-color: var(--dorado);
+      border: none;
+      color: var(--cafe-osc);
+      padding: 13px 32px;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn:hover { background-color: #b8924a; }
+
+    /* ── SEPARADOR ── */
+    .separador {
+      text-align: center;
+      color: var(--dorado);
+      font-size: 1.2rem;
+      letter-spacing: 12px;
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 0 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(160deg, #2c1e0f, #5c3d1e);
+      text-align: center;
+      padding: 60px 20px;
+      margin-top: 60px;
+      border-top: 2px solid var(--dorado);
+    }
+    footer h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--crema);
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+    footer h2 span { color: var(--dorado); }
+    footer p { color: #a08060; font-size: 0.85rem; letter-spacing: 1px; margin-top: 6px; }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    footer .footer-links a {
+      color: var(--dorado);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    footer .footer-links a:hover { color: var(--crema); }
+
+    @media (max-width: 480px) {
+      .quiz-opciones { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="inicio">
+  <h1>Style <span>Lab</span></h1>
+  <p>✦ moda · estilo · maquillaje · tendencias ✦</p>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#tendencias">Tendencias</a>
+  <a href="#estilos">Estilos</a>
+  <a href="#maquillaje">Maquillaje</a>
+  <a href="#colores">Colores</a>
+  <a href="#consejos">Consejos</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- INTRO -->
+<div class="seccion">
+  <p class="seccion-titulo">Bienvenida a Style Lab</p>
+  <p class="seccion-sub">Tu espacio de moda y belleza</p>
+  <p>Style Lab es tu guía definitiva de moda, estilo y maquillaje. Aquí encontrarás las tendencias más actuales de la temporada, consejos para definir tu propio estilo, tutoriales de maquillaje y todo lo que necesitas para expresarte a través de la moda. Porque la moda no es solo ropa — es arte, identidad y confianza.</p>
+  <div class="intro-grid" style="margin-top: 32px;">
+    <div class="intro-card">
+      <div class="icono">👗</div>
+      <h3>Moda</h3>
+      <p>Tendencias de temporada y outfits para cada ocasión</p>
+    </div>
+    <div class="intro-card">
+      <div class="icono">✨</div>
+      <h3>Estilos</h3>
+      <p>Descubre qué estilo define mejor tu personalidad</p>
+    </div>
+    <div class="intro-card">
+      <div class="icono">💄</div>
+      <h3>Maquillaje</h3>
+      <p>Técnicas, productos y looks para cada momento</p>
+    </div>
+    <div class="intro-card">
+      <div class="icono">🎨</div>
+      <h3>Colores</h3>
+      <p>La paleta de colores que domina esta temporada</p>
+    </div>
+  </div>
+</div>
+
+<div class="separador">✦ ◈ ✦ ◈ ✦</div>
+
+<!-- TENDENCIAS -->
+<div class="seccion" id="tendencias">
+  <p class="seccion-titulo">Tendencias de Temporada</p>
+  <p class="seccion-sub">Lo que está en auge ahora mismo</p>
+  <div class="tend-grid">
+
+    <div class="tend-card" onclick="info('Quiet Luxury', 'El Quiet Luxury o lujo silencioso es la tendencia más elegante del momento. Se basa en prendas de alta calidad con cortes impecables, colores neutros (beige, crema, gris, camel) y sin logos visibles. La ropa habla por sí sola por su calidad y confección. Marcas como The Row y Loro Piana representan este estilo perfectamente.')">
+      <div class="tend-banner" style="background: linear-gradient(135deg, #e8dcc8, #c9a96e);">
+        🤍
+        <span class="tend-tag">Viral</span>
+      </div>
+      <div class="tend-body">
+        <h3>Quiet Luxury</h3>
+        <p>Elegancia discreta, prendas de calidad y colores neutros. Menos es más.</p>
+      </div>
+    </div>
+
+    <div class="tend-card" onclick="info('Boho Chic', 'El estilo Boho Chic mezcla lo bohemio con lo chic. Se caracteriza por telas fluidas, estampados florales o étnicos, flecos, capas y accesorios de cuero o madera. Es libre, romántico y muy femenino. Combina vestidos largos con botas, chalecos con jeans o blusas bordadas con pantalones anchos.')">
+      <div class="tend-banner" style="background: linear-gradient(135deg, #d4956a, #8b6f4e);">
+        🌻
+        <span class="tend-tag">Tendencia</span>
+      </div>
+      <div class="tend-body">
+        <h3>Boho Chic</h3>
+        <p>Telas fluidas, estampados étnicos y un espíritu libre y romántico.</p>
+      </div>
+    </div>
+
+    <div class="tend-card" onclick="info('Coastal Grandmother', 'Inspirado en las abuelas de la costa americana, este estilo es relajado y sofisticado a la vez. Linos blancos y azules, rayas, sombreros de paja, cestos de mimbre y sandalias planas. Es cómodo, fresco y lleno de elegancia natural. Perfecto para el verano.')">
+      <div class="tend-banner" style="background: linear-gradient(135deg, #b8d4d8, #7a9ba8);">
+        🌊
+        <span class="tend-tag">Nuevo</span>
+      </div>
+      <div class="tend-body">
+        <h3>Coastal Grandmother</h3>
+        <p>Lino, rayas, sombreros de paja y una elegancia relajada frente al mar.</p>
+      </div>
+    </div>
+
+    <div class="tend-card" onclick="info('Dark Academia', 'Inspirado en las universidades antiguas y la literatura clásica. Colores oscuros como marrón, burdeos, verde oliva y negro. Tweed, cuero, blazers, faldas plisadas, mocasines y pañuelos. Es intelectual, misterioso y muy estético.')">
+      <div class="tend-banner" style="background: linear-gradient(135deg, #3d2b1f, #6b4c33);">
+        📚
+        <span class="tend-tag">Estético</span>
+      </div>
+      <div class="tend-body">
+        <h3>Dark Academia</h3>
+        <p>Tweed, blazers, burdeos y una estética inspirada en la literatura clásica.</p>
+      </div>
+    </div>
+
+    <div class="tend-card" onclick="info('Y2K Revival', 'El regreso de los años 2000. Pantalones de tiro bajo, tops cortos, colores metálicos, mariposas, brillos y todo lo que fue tendencia entre 1999 y 2006. Lo retro vuelve con fuerza mezclado con lo moderno.')">
+      <div class="tend-banner" style="background: linear-gradient(135deg, #e8b4d8, #c47ab8);">
+        💿
+        <span class="tend-tag">Retro</span>
+      </div>
+      <div class="tend-body">
+        <h3>Y2K Revival</h3>
+        <p>Los 2000 vuelven con tiro bajo, brillos, mariposas y colores metálicos.</p>
+      </div>
+    </div>
+
+    <div class="tend-card" onclick="info('Gorpcore', 'Moda outdoor llevada al día a día. Ropa técnica de senderismo y montaña como abrigos impermeables, fleeces, cargo pants y zapatillas de trail usadas en contextos urbanos. Es funcional, cómodo y muy trendy. Marcas como North Face y Salomon están en su momento de gloria.')">
+      <div class="tend-banner" style="background: linear-gradient(135deg, #5a7a4a, #3d5c2e);">
+        🏔️
+        <span class="tend-tag">Urbano</span>
+      </div>
+      <div class="tend-body">
+        <h3>Gorpcore</h3>
+        <p>Ropa outdoor y técnica llevada a las calles de la ciudad con estilo.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="separador">✦ ◈ ✦ ◈ ✦</div>
+
+<!-- ESTILOS -->
+<div class="seccion" id="estilos">
+  <p class="seccion-titulo">Estilos Personales</p>
+  <p class="seccion-sub">¿Cuál define tu personalidad?</p>
+  <div class="estilos-lista">
+    <div class="estilo-item" onclick="info('Estilo Minimalista', 'El minimalismo en moda se basa en prendas básicas, colores neutros y siluetas limpias. Menos prendas pero de mejor calidad. El armario cápsula es su máxima expresión: 30-40 prendas que combinan entre sí perfectamente. Colores: blanco, negro, gris, beige y azul marino.')">
+      <div class="estilo-emoji">🤍</div>
+      <div>
+        <h3>Minimalista</h3>
+        <p>Básicos de calidad, colores neutros, siluetas limpias. Menos es más.</p>
+      </div>
+      <span class="estilo-badge">Clásico</span>
+    </div>
+    <div class="estilo-item" onclick="info('Estilo Romántico', 'El estilo romántico se caracteriza por telas delicadas como encaje, seda y chiffon. Colores suaves: rosa, lavanda, blanco, melocotón. Volantes, lazos, flores y detalles delicados. Es femenino, soñador y muy elegante. Perfecto para quienes aman lo dulce y lo delicado.')">
+      <div class="estilo-emoji">🌸</div>
+      <div>
+        <h3>Romántico</h3>
+        <p>Encajes, volantes, flores y telas delicadas en colores suaves y pastel.</p>
+      </div>
+      <span class="estilo-badge">Femenino</span>
+    </div>
+    <div class="estilo-item" onclick="info('Estilo Streetwear', 'Inspirado en la cultura urbana, el hip-hop y el skate. Sudaderas oversized, sneakers, gorras, joggers y prendas con logos grandes. Es cómodo, juvenil y muy expresivo. Marcas como Supreme, Off-White y Nike son sus referentes. Se puede combinar con prendas más formales para un look High-Low.')">
+      <div class="estilo-emoji">🧢</div>
+      <div>
+        <h3>Streetwear</h3>
+        <p>Sneakers, oversized, cultura urbana y comodidad por encima de todo.</p>
+      </div>
+      <span class="estilo-badge">Urbano</span>
+    </div>
+    <div class="estilo-item" onclick="info('Estilo Vintage', 'Recuperar prendas de décadas pasadas y darles una nueva vida. Cada era tiene su esencia: los 50s con faldas de vuelo, los 70s con campana, los 80s con hombreras. Se combina con prendas modernas para un look único e irrepetible. Las tiendas de segunda mano y los mercadillos son el paraíso del estilo vintage.')">
+      <div class="estilo-emoji">🕰️</div>
+      <div>
+        <h3>Vintage</h3>
+        <p>Lo mejor de cada época pasada redescubierto y combinado con lo moderno.</p>
+      </div>
+      <span class="estilo-badge">Retro</span>
+    </div>
+    <div class="estilo-item" onclick="info('Estilo Chic Parisino', 'El estilo francés es sinónimo de elegancia sin esfuerzo. Rayas marineras, boinas, gabardinas, jeans rectos y bailarinas. Los franceses dominan el arte de parecer impecables sin intentarlo. El secreto: prendas de calidad, menos accesorios y mucha confianza.')">
+      <div class="estilo-emoji">🥐</div>
+      <div>
+        <h3>Chic Parisino</h3>
+        <p>Elegancia sin esfuerzo, rayas marineras, boinas y gabardinas perfectas.</p>
+      </div>
+      <span class="estilo-badge">Elegante</span>
+    </div>
+    <div class="estilo-item" onclick="info('Estilo Cottagecore', 'Inspirado en la vida rural y la naturaleza. Vestidos floreados, delantales, sombreros de paja, cestas de mimbre y bordados a mano. Colores terrosos y naturales. Es romántico, tranquilo y muy cercano a la naturaleza. Perfecto para quienes sueñan con una vida más sencilla y bonita.')">
+      <div class="estilo-emoji">🌿</div>
+      <div>
+        <h3>Cottagecore</h3>
+        <p>Flores, naturaleza, vestidos campestres y una vida romántica y tranquila.</p>
+      </div>
+      <span class="estilo-badge">Natural</span>
+    </div>
+  </div>
+</div>
+
+<div class="separador">✦ ◈ ✦ ◈ ✦</div>
+
+<!-- MAQUILLAJE -->
+<div class="seccion" id="maquillaje">
+  <p class="seccion-titulo">Guía de Maquillaje</p>
+  <p class="seccion-sub">Técnicas y productos esenciales</p>
+  <div class="maqui-grid">
+    <div class="maqui-card" onclick="info('Base de Maquillaje 💄', 'La base es la clave de un buen maquillaje. Primero hidrata bien la piel y aplica primer para que dure más. Elige el tono exacto de tu piel probando en el cuello, no en la mano. Aplícala con esponja húmeda (beauty blender) para un acabado natural, o con brocha para mayor cobertura. Fija con polvo translúcido.')">
+      <div class="emoji">💄</div>
+      <h3>Base</h3>
+      <p>El lienzo perfecto para tu look</p>
+      <div class="nivel">Esencial</div>
+    </div>
+    <div class="maqui-card" onclick="info('Contorno y Bronzer 🌟', 'El contorno define los pómulos, la nariz y la mandíbula para dar dimensión al rostro. Usa un tono 2-3 sombras más oscuro que tu piel. El bronzer da un aspecto saludable y bronceado. Aplícalo en la frente, pómulos y nariz en forma de 3 o E. El iluminador va en el arco de Cupido, el lagrimal y los pómulos.')">
+      <div class="emoji">🌟</div>
+      <h3>Contorno</h3>
+      <p>Define y esculpe tu rostro</p>
+      <div class="nivel">Intermedio</div>
+    </div>
+    <div class="maqui-card" onclick="info('Ojos — Sombras y Delineado 👁️', 'Para ojos ahumados: aplica sombra oscura en el párpado móvil y difumina hacia arriba. Para looks naturales: sombra marrón o nude suave. El delineado cat-eye alarga los ojos: traza una línea desde el lagrimal y lleva la punta hacia arriba en el extremo exterior. La máscara de pestañas abre y agranda la mirada.')">
+      <div class="emoji">👁️</div>
+      <h3>Ojos</h3>
+      <p>Sombras, delineado y más</p>
+      <div class="nivel">Versátil</div>
+    </div>
+    <div class="maqui-card" onclick="info('Labios 💋', 'El color del labial puede cambiar todo un look. Labiales rojos: clásico y poderoso. Rosas nude: natural y elegante. Borgoña o vino: sofisticado y otoñal. Gloss: jugoso y trendy. Para que dure más: exfolia los labios, aplica primer labial, delinea con lápiz y rellena antes de aplicar el labial.')">
+      <div class="emoji">💋</div>
+      <h3>Labios</h3>
+      <p>El toque final que lo cambia todo</p>
+      <div class="nivel">Esencial</div>
+    </div>
+    <div class="maqui-card" onclick="info('Rubor o Blush 🌸', 'El rubor devuelve vida al rostro. Para un look natural: sonríe y aplícalo en la manzana de la mejilla con movimientos hacia arriba. Para un look editorial: aplícalo más arriba, casi llegando al ojo. Los tonos rosados funcionan para pieles claras, los durazno y coral para medias, y los terracota y bronce para oscuras.')">
+      <div class="emoji">🌸</div>
+      <h3>Rubor</h3>
+      <p>Color y vida para las mejillas</p>
+      <div class="nivel">Esencial</div>
+    </div>
+    <div class="maqui-card" onclick="info('Cejas ✏️', 'Las cejas enmarcan el rostro y pueden cambiar completamente tu expresión. Sigue tu forma natural y rellena los espacios vacíos con un lápiz o pomada del mismo tono de tu cabello. Para cejas llenas y naturales usa un gel de cejas con fibras. Fija siempre al final con gel transparente.')">
+      <div class="emoji">✏️</div>
+      <h3>Cejas</h3>
+      <p>El marco perfecto del rostro</p>
+      <div class="nivel">Clave</div>
+    </div>
+    <div class="maqui-card" onclick="info('Skincare antes del Maquillaje 🧴', 'Un buen skincare es la base de todo buen maquillaje. Limpia tu piel, aplica tónico, sérum con vitamina C (ilumina), hidratante y protector solar SPF 50. Deja que absorba 10 minutos antes de maquillar. Una piel bien cuidada necesita menos maquillaje y luce más bonita.')">
+      <div class="emoji">🧴</div>
+      <h3>Skincare</h3>
+      <p>La base de todo buen maquillaje</p>
+      <div class="nivel">Fundamental</div>
+    </div>
+    <div class="maqui-card" onclick="info('Looks para cada Ocasión ✨', 'Día a día: base ligera, rubor, máscara y gloss. Trabajo o universidad: look natural pulido. Salida nocturna: ojos ahumados o labio rojo intenso. Evento especial: contorno completo, iluminador y look de ojos elaborado. La clave es adaptar el maquillaje al contexto y siempre sentirte tú misma.')">
+      <div class="emoji">✨</div>
+      <h3>Looks</h3>
+      <p>El maquillaje ideal para cada momento</p>
+      <div class="nivel">Inspiración</div>
+    </div>
+  </div>
+</div>
+
+<div class="separador">✦ ◈ ✦ ◈ ✦</div>
+
+<!-- COLORES TEMPORADA -->
+<div class="seccion" id="colores">
+  <p class="seccion-titulo">Paleta de la Temporada</p>
+  <p class="seccion-sub">Los colores que dominan este año</p>
+  <div class="colores-grid">
+    <div class="color-card" onclick="info('Mocha Mousse', 'Elegido color del año por Pantone. Un marrón cálido y sofisticado que evoca el café con leche. Va con todo y es increíblemente versátil.')">
+      <div class="color-muestra" style="background-color: #967259;"></div>
+      <div class="color-info"><h4>Mocha Mousse</h4><p>Color del Año Pantone</p></div>
+    </div>
+    <div class="color-card" onclick="info('Butter Yellow', 'Un amarillo suave y cremoso como la mantequilla. Ilumina cualquier look y da un toque alegre y fresco sin ser demasiado intenso. Perfecto para primavera.')">
+      <div class="color-muestra" style="background-color: #f0d080;"></div>
+      <div class="color-info"><h4>Butter Yellow</h4><p>Suave y luminoso</p></div>
+    </div>
+    <div class="color-card" onclick="info('Dusty Rose', 'Un rosa empolvado y sofisticado. Más maduro que el rosa clásico, más romántico que el nude. Funciona para ropa, maquillaje y accesorios por igual.')">
+      <div class="color-muestra" style="background-color: #c8908a;"></div>
+      <div class="color-info"><h4>Dusty Rose</h4><p>Rosa sofisticado</p></div>
+    </div>
+    <div class="color-card" onclick="info('Forest Green', 'Un verde oscuro inspirado en el bosque. Elegante, profundo y muy versátil. Combina perfectamente con tonos tierra, beige y dorado.')">
+      <div class="color-muestra" style="background-color: #4a7c59;"></div>
+      <div class="color-info"><h4>Forest Green</h4><p>Natural y elegante</p></div>
+    </div>
+    <div class="color-card" onclick="info('Terracotta', 'El naranja terroso que nunca pasa de moda. Cálido, mediterráneo y perfecto para pieles morenas. Muy popular en ropa, cerámica y decoración.')">
+      <div class="color-muestra" style="background-color: #c4704a;"></div>
+      <div class="color-info"><h4>Terracotta</h4><p>Cálido y mediterráneo</p></div>
+    </div>
+    <div class="color-card" onclick="info('Slate Blue', 'Un azul grisáceo y sofisticado. Frío pero acogedor, perfecto para looks de otoño e invierno. Combina bien con camel, blanco roto y negro.')">
+      <div class="color-muestra" style="background-color: #6a7fa8;"></div>
+      <div class="color-info"><h4>Slate Blue</h4><p>Frío y sofisticado</p></div>
+    </div>
+    <div class="color-card" onclick="info('Ivory', 'El blanco roto más elegante. Más cálido que el blanco puro y mucho más fácil de combinar. Es la base perfecta de cualquier armario cápsula.')">
+      <div class="color-muestra" style="background-color: #f5f0e0; border: 1px solid #ddd;"></div>
+      <div class="color-info"><h4>Ivory</h4><p>Blanco roto elegante</p></div>
+    </div>
+    <div class="color-card" onclick="info('Burgundy', 'Vino intenso y sofisticado. El color más elegante del otoño-invierno. Funciona en ropa, labial, uñas y bolsos. Da un toque dramático y poderoso a cualquier look.')">
+      <div class="color-muestra" style="background-color: #7d2935;"></div>
+      <div class="color-info"><h4>Burgundy</h4><p>Dramático y poderoso</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="separador">✦ ◈ ✦ ◈ ✦</div>
+
+<!-- CONSEJOS -->
+<div class="seccion" id="consejos">
+  <p class="seccion-titulo">Consejos de Estilo</p>
+  <p class="seccion-sub">Reglas que toda fashionista debe saber</p>
+  <div class="consejos-grid">
+    <div class="consejo-card">
+      <div class="consejo-num">01</div>
+      <h3>Invierte en básicos de calidad</h3>
+      <p>Un buen par de jeans, una camisa blanca perfecta, un blazer bien cortado y zapatos clásicos son la base de cualquier armario. Compra menos pero mejor.</p>
+    </div>
+    <div class="consejo-card">
+      <div class="consejo-num">02</div>
+      <h3>Conoce tu tipo de cuerpo</h3>
+      <p>Las prendas que mejor te sientan son las que resaltan tus puntos favoritos. No se trata de esconder, sino de celebrar tu silueta con las formas y cortes adecuados.</p>
+    </div>
+    <div class="consejo-card">
+      <div class="consejo-num">03</div>
+      <h3>Juega con proporciones</h3>
+      <p>Si llevas algo amplio arriba, úsalo con algo entallado abajo y viceversa. El equilibrio visual hace que cualquier outfit se vea intencional y bien pensado.</p>
+    </div>
+    <div class="consejo-card">
+      <div class="consejo-num">04</div>
+      <h3>Los accesorios lo cambian todo</h3>
+      <p>Un mismo outfit básico puede verse completamente diferente con distintos accesorios. Un bolso, unos aretes, un cinturón o una bufanda pueden transformar tu look.</p>
+    </div>
+    <div class="consejo-card">
+      <div class="consejo-num">05</div>
+      <h3>Cuida tu ropa para que dure</h3>
+      <p>Lee las etiquetas, lava a baja temperatura, cuelga bien las prendas y guarda los zapatos con forma. La ropa bien cuidada dura mucho más y se ve siempre nueva.</p>
+    </div>
+    <div class="consejo-card">
+      <div class="consejo-num">06</div>
+      <h3>La confianza es el mejor accesorio</h3>
+      <p>Puedes llevar la prenda más cara del mundo y no verte bien si no la llevas con seguridad. La actitud, la postura y la confianza son lo que realmente hacen un look.</p>
+    </div>
+  </div>
+</div>
+
+<div class="separador">✦ ◈ ✦ ◈ ✦</div>
+
+<!-- QUIZ -->
+<div class="seccion" id="quiz">
+  <div class="quiz-caja">
+    <p class="seccion-titulo">¿Cuánto sabes de Moda?</p>
+    <p class="seccion-sub">Pon a prueba tu conocimiento</p>
+    <div class="quiz-barra-cont">
+      <div class="quiz-barra" id="quiz-barra"></div>
+    </div>
+    <p id="quiz-pregunta">Presiona "Comenzar" para iniciar el quiz ✨</p>
+    <div class="quiz-opciones" id="quiz-ops"></div>
+    <p id="quiz-res"></p>
+    <p id="quiz-score"></p>
+    <button class="btn" onclick="iniciarQuiz()">✦ Comenzar Quiz</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h2>Style <span>Lab</span></h2>
+  <div class="footer-links">
+    <a href="#tendencias">Tendencias</a>
+    <a href="#estilos">Estilos</a>
+    <a href="#maquillaje">Maquillaje</a>
+    <a href="#colores">Colores</a>
+    <a href="#consejos">Consejos</a>
+  </div>
+  <p>✦ Moda · Estilo · Maquillaje · Tendencias ✦</p>
+  <p style="margin-top:8px;">Hecho con HTML y JavaScript · 2024</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+  function info(titulo, texto) {
+    alert('✨ ' + titulo + '\n\n' + texto);
+  }
+
+  var preguntas = [
+    { p: '¿Qué es el "Quiet Luxury"?',
+      ops: ['Moda con logos grandes', 'Elegancia discreta sin logos', 'Ropa de colores brillantes', 'Estilo urbano'], c: 1 },
+    { p: '¿Cuál es el color elegido por Pantone para este año?',
+      ops: ['Butter Yellow', 'Dusty Rose', 'Mocha Mousse', 'Slate Blue'], c: 2 },
+    { p: '¿Qué es un "armario cápsula"?',
+      ops: ['Un armario muy grande', 'Ropa de una sola marca', '30-40 prendas básicas que combinan entre sí', 'Ropa vintage únicamente'], c: 2 },
+    { p: '¿Dónde se aplica el iluminador en el rostro?',
+      ops: ['En toda la frente', 'En los pómulos, lagrimal y arco de Cupido', 'En el cuello', 'En las cejas'], c: 1 },
+    { p: '¿Qué estilo se inspira en universidades antiguas y literatura clásica?',
+      ops: ['Cottagecore', 'Y2K', 'Dark Academia', 'Gorpcore'], c: 2 },
+    { p: '¿Cuál es la regla de proporciones en moda?',
+      ops: ['Siempre todo ajustado', 'Si arriba es amplio, abajo entallado', 'Solo colores neutros', 'Nunca mezclar estilos'], c: 1 },
+    { p: '¿Qué es el estilo "Cottagecore"?',
+      ops: ['Moda urbana y streetwear', 'Inspirado en la naturaleza y vida rural', 'Ropa deportiva de lujo', 'Estilo de los años 2000'], c: 1 },
+    { p: '¿Qué herramienta se usa para aplicar la base con acabado natural?',
+      ops: ['Brocha plana', 'Los dedos', 'Esponja húmeda (beauty blender)', 'Pincel de labios'], c: 2 },
+    { p: '¿El estilo Y2K Revival viene de qué época?',
+      ops: ['Años 70', 'Años 80', 'Años 90', 'Años 2000'], c: 3 },
+    { p: '¿Cuál es el mejor accesorio según los consejos de Style Lab?',
+      ops: ['Un buen bolso', 'Joyas de oro', 'La confianza', 'Unos buenos zapatos'], c: 2 }
+  ];
+
+  var actual = 0;
+  var puntaje = 0;
+
+  function iniciarQuiz() {
+    actual = 0;
+    puntaje = 0;
+    document.getElementById('quiz-res').textContent = '';
+    document.getElementById('quiz-score').textContent = '';
+    actualizarBarra();
+    mostrarPregunta();
+  }
+
+  function actualizarBarra() {
+    document.getElementById('quiz-barra').style.width = (actual / preguntas.length * 100) + '%';
+  }
+
+  function mostrarPregunta() {
+    var q = preguntas[actual];
+    document.getElementById('quiz-pregunta').textContent =
+      (actual + 1) + ' / ' + preguntas.length + '  —  ' + q.p;
+    var cont = document.getElementById('quiz-ops');
+    cont.innerHTML = '';
+    for (var i = 0; i < q.ops.length; i++) {
+      var btn = document.createElement('button');
+      btn.className = 'quiz-op';
+      btn.textContent = q.ops[i];
+      btn.onclick = (function(idx) { return function() { responder(idx); }; })(i);
+      cont.appendChild(btn);
+    }
+  }
+
+  function responder(idx) {
+    var q = preguntas[actual];
+    var bts = document.querySelectorAll('.quiz-op');
+    for (var i = 0; i < bts.length; i++) {
+      bts[i].disabled = true;
+      if (i === q.c)    bts[i].classList.add('correcta');
+      else if (i === idx) bts[i].classList.add('incorrecta');
+    }
+    var res = document.getElementById('quiz-res');
+    if (idx === q.c) { puntaje++; res.textContent = '✦ ¡Correcto!'; }
+    else { res.textContent = '✦ Incorrecto — Era: ' + q.ops[q.c]; }
+    setTimeout(function() {
+      actual++;
+      actualizarBarra();
+      if (actual < preguntas.length) { mostrarPregunta(); res.textContent = ''; }
+      else { terminar(); }
+    }, 1600);
+  }
+
+  function terminar() {
+    document.getElementById('quiz-barra').style.width = '100%';
+    document.getElementById('quiz-pregunta').textContent = '✨ ¡Quiz completado!';
+    document.getElementById('quiz-ops').innerHTML = '';
+    document.getElementById('quiz-res').textContent = '';
+    var msgs = ['Sigue aprendiendo sobre moda 📚', '¡Buen inicio en el mundo fashion! ✨', '¡Ya tienes estilo propio! 👗', '¡Casi una experta en moda! 💄', '¡Eres toda una fashionista! 🏆'];
+    var nivel = Math.min(Math.floor((puntaje / preguntas.length) * msgs.length), msgs.length - 1);
+    document.getElementById('quiz-score').textContent = 'Resultado: ' + puntaje + ' / ' + preguntas.length + ' — ' + msgs[nivel];
+    alert('✨ Quiz terminado!\nAcertaste ' + puntaje + ' de ' + preguntas.length + '.\n\n' + msgs[nivel]);
+  }
+
+</script>
+</body>
+</html>
